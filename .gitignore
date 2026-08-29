@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Logs
+*.log
+logs/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# WeChat local/private configuration
+project.private.config.json
+
+# Editor settings
+.vscode/
+.idea/
+
+# Temporary and generated files
+tmp/
+temp/
+.cache/
+coverage/
+dist/
+build/
+
+# Local backup/archive files
+*.zip
+*.tar
+*.tar.gz
+
+# Local demo exports
+local-data/
