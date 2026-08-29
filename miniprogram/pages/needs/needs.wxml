@@ -1,0 +1,33 @@
+<view class="page-shell needs-page">
+  <view class="page-header">
+    <text class="page-kicker">小小心愿簿</text>
+    <text class="page-title">说说你真正需要什么</text>
+    <text class="page-copy">这里是辅助需求收集，不影响你和小星聊天。管理员只看汇总结果。</text>
+  </view>
+
+  <view class="kind-switch">
+    <view class="kind-item {{kind === 'material' ? 'active' : ''}}" data-kind="material" bindtap="chooseKind">学习生活物资</view>
+    <view class="kind-item {{kind === 'teaching' ? 'active' : ''}}" data-kind="teaching" bindtap="chooseKind">想上的课程</view>
+  </view>
+
+  <view class="card form-card">
+    <text class="field-label">类别</text>
+    <picker range="{{options}}" range-key="label" value="{{categoryIndex}}" bindchange="chooseCategory">
+      <view class="picker-field">{{options[categoryIndex].label}}<text>›</text></view>
+    </picker>
+
+    <text class="field-label">具体说明</text>
+    <textarea class="detail-input" maxlength="120" value="{{detail}}" bindinput="onDetailInput" placeholder="例如：想要适合我年级的课外读物……" />
+
+    <text class="field-label">需要程度</text>
+    <view class="priority-row">
+      <view class="priority {{priority === 1 ? 'active' : ''}}" data-value="1" bindtap="choosePriority">一般</view>
+      <view class="priority {{priority === 2 ? 'active' : ''}}" data-value="2" bindtap="choosePriority">比较需要</view>
+      <view class="priority {{priority === 3 ? 'active' : ''}}" data-value="3" bindtap="choosePriority">很需要</view>
+    </view>
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+    <button class="submit-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交心愿</button>
+  </view>
+
+  <view wx:if="{{items.length}}" class="history-note">已记录 {{items.length}} 条需求，项目管理员将仅根据匿名汇总结果对接资源。</view>
+</view>

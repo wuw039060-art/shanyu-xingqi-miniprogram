@@ -1,0 +1,51 @@
+<view class="page-shell onboarding-page theme-{{ageTheme}}">
+  <view wx:if="{{ageTheme === 'junior_playful'}}" class="theme-decor" aria-hidden="true">
+    <text class="decor-star star-one">★</text><text class="decor-star star-two">✦</text><text class="decor-cloud">☁</text>
+  </view>
+  <view wx:elif="{{ageTheme === 'primary_warm'}}" class="theme-decor warm-decor" aria-hidden="true">
+    <text class="decor-leaf">❋</text><text class="decor-sun">☀</text>
+  </view>
+  <star-loader wx:if="{{loading}}" message="正在准备你的专属空间…" />
+  <view wx:else>
+    <view class="intro">
+      <text class="intro-kicker">山隅星途</text>
+      <text class="intro-title">你好，我是小星 <text wx:if="{{ageTheme === 'junior_playful'}}" class="title-face">◕‿◕</text></text>
+      <text class="intro-copy">先简单认识一下你。小星是 AI 成长陪伴伙伴，不是真人或心理咨询师。</text>
+    </view>
+
+    <view class="card form-card">
+      <view class="avatar-field">
+        <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" loading="{{avatarUploading}}"><image wx:if="{{form.avatarUrl}}" src="{{form.avatarUrl}}" mode="aspectFill"/><text wx:else>{{avatarUploading ? '…' : '＋'}}</text></button>
+        <view><text class="field-label">头像 <text class="optional">选填</text></text><text class="avatar-copy">点击选择一个你喜欢的头像</text></view>
+      </view>
+      <label class="field">
+        <text class="field-label">昵称</text>
+        <input class="field-input" maxlength="20" placeholder="希望小星怎么称呼你" value="{{form.nickname}}" data-field="nickname" bindinput="onInput" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">学校</text>
+        <input class="field-input" maxlength="50" placeholder="例如：山溪小学" value="{{form.school}}" data-field="school" bindinput="onInput" />
+      </label>
+
+      <view class="field">
+        <text class="field-label">年级</text>
+        <picker mode="selector" range="{{grades}}" value="{{gradeIndex}}" bindchange="onGradeChange">
+          <view class="field-input picker-value {{form.grade ? '' : 'placeholder'}}">{{form.grade || '请选择年级'}}</view>
+        </picker>
+      </view>
+
+      <label class="field last-field">
+        <text class="field-label">班级 <text class="optional">选填</text></text>
+        <input class="field-input" maxlength="30" placeholder="例如：一班" value="{{form.className}}" data-field="className" bindinput="onInput" />
+      </label>
+
+      <view wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</view>
+      <button class="primary-button submit-button" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">
+        {{editing ? '保存资料' : '开始和小星聊天'}}
+      </button>
+    </view>
+
+    <text class="privacy-copy">继续即表示你和监护人已了解：聊天会安全地保存在云端，你可以删除小星记住的内容。</text>
+  </view>
+</view>

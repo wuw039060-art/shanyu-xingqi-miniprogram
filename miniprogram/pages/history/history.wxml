@@ -1,0 +1,16 @@
+<view class="page-shell history-page">
+  <view class="history-heading">
+    <text class="history-title">以前聊过的</text>
+    <text class="history-copy">每段聊天都只属于你。</text>
+  </view>
+  <star-loader wx:if="{{loading}}" message="正在翻开以前的聊天…" />
+  <view wx:elif="{{errorMessage}}" class="state-copy error-copy">{{errorMessage}}</view>
+  <view wx:elif="{{!conversations.length}}" class="card empty-card">还没有历史聊天，去和小星说句话吧。</view>
+  <view wx:else class="conversation-list">
+    <view wx:for="{{conversations}}" wx:key="_id" class="card conversation-card" data-id="{{item._id}}" bindtap="openConversation">
+      <text class="conversation-title">{{item.title || '和小星的聊天'}}</text>
+      <text class="conversation-preview">{{item.lastMessagePreview || '继续这段聊天'}}</text>
+      <text class="conversation-arrow">›</text>
+    </view>
+  </view>
+</view>

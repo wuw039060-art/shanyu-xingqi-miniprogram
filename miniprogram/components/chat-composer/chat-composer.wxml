@@ -1,0 +1,19 @@
+<view class="composer-wrap">
+  <view wx:if="{{errorMessage}}" class="composer-error">{{errorMessage}}</view>
+  <view class="composer-row">
+    <button class="mode-button {{disabled || transcribing ? 'button-disabled' : ''}}" disabled="{{disabled || transcribing}}" bindtap="toggleMode">{{inputMode === 'text' ? '语音' : '键盘'}}</button>
+
+    <view class="main-input-area">
+      <textarea wx:if="{{inputMode === 'text'}}" class="composer-input" auto-height maxlength="2000" confirm-type="send" value="{{draft}}" focus="{{textFocused}}" placeholder="和小星说点什么…" bindinput="onInput" bindfocus="onTextFocus" bindblur="onTextBlur" bindconfirm="send" disabled="{{disabled || transcribing}}" />
+      <button wx:else class="hold-button {{recording ? 'recording' : ''}} {{cancelled ? 'cancelled' : ''}} {{disabled || transcribing ? 'button-disabled' : ''}}" hover-class="none" disabled="{{disabled || transcribing}}" catchtouchstart="startVoice" catchtouchmove="moveVoice" catchtouchend="endVoice" catchtouchcancel="endVoice">
+        {{transcribing ? '正在识别…' : recording ? (cancelled ? '松开取消' : '松开转成文字') : '按住说话'}}
+      </button>
+    </view>
+
+    <button class="send-button {{disabled || transcribing || !draft ? 'button-disabled' : ''}}" disabled="{{disabled || transcribing || !draft}}" bindtap="send">发送</button>
+  </view>
+
+  <view wx:if="{{recording}}" class="recording-tip {{cancelled ? 'cancel-tip' : ''}}">
+    {{cancelled ? '松开手指，取消录音' : '手指上滑可以取消'}}
+  </view>
+</view>

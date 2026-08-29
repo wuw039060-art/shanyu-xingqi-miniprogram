@@ -1,0 +1,13 @@
+<view class="letter-page">
+  <view class="mountains"><view class="moon">✦</view><view class="ridge one"></view><view class="ridge two"></view></view>
+  <view class="intro"><text class="eyebrow">星光会替你送达</text><text class="title">家庭信箱</text><text class="copy">写给家人的话先只保存在这里。你确认以后，才会生成可以分享的信件。</text></view>
+  <star-loader wx:if="{{loading}}" message="正在打开信箱…" />
+  <view wx:else class="paper card">
+    <text class="paper-title">亲爱的家人：</text>
+    <textarea class="letter-input lined-paper" maxlength="1200" placeholder="从这里开始写正文，不需要再写一次称呼。可以写一件小进步、一点想念，或者一句没来得及说的话……" value="{{content}}" bindinput="onInput" />
+    <text class="privacy">草稿不会自动分享，确认前可以一直修改。</text>
+    <view class="actions"><button class="draft" loading="{{saving}}" bindtap="saveDraft">保存草稿</button><button class="confirm" loading="{{confirming}}" bindtap="confirmLetter">确认并生成分享页</button></view>
+    <text wx:if="{{errorMessage}}" class="error">{{errorMessage}}</text>
+  </view>
+  <view wx:if="{{letters.length}}" class="history"><text class="section-title">以前写过</text><view wx:for="{{letters}}" wx:key="_id" class="letter-row card"><view><text class="status">{{item.status === 'confirmed' ? (item.openedAt ? '家人已经看过' : '已确认，等待家人查看') : item.status === 'revoked' ? '已停止分享' : '草稿'}}</text><text class="excerpt">{{item.content}}</text></view></view></view>
+</view>

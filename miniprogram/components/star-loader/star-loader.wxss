@@ -1,0 +1,17 @@
+.star-loader { display: flex; box-sizing: border-box; min-height: 360rpx; align-items: center; justify-content: center; flex-direction: column; padding: 60rpx 24rpx; color: #756e64; text-align: center; }
+.star-loader.compact { min-height: 230rpx; padding: 34rpx 20rpx; }
+.loader-sky { position: relative; width: 150rpx; height: 120rpx; }
+.compact .loader-sky { transform: scale(.82); transform-origin: center bottom; }
+.loader-friend { position: absolute; top: 28rpx; left: 38rpx; display: flex; width: 74rpx; height: 74rpx; align-items: center; justify-content: center; color: #4f7662; background: #fffdf7; border: 3rpx solid #e9d7a7; border-radius: 30rpx 30rpx 30rpx 10rpx; box-shadow: 0 12rpx 30rpx rgba(79,118,98,.12); animation: loader-breathe 2.1s ease-in-out infinite; }
+.loader-face { font-size: 24rpx; }
+.loader-orbit { position: absolute; color: #e8a653; animation: loader-twinkle 1.6s ease-in-out infinite; }
+.orbit-one { top: 4rpx; left: 18rpx; font-size: 34rpx; }
+.orbit-two { right: 5rpx; bottom: 16rpx; font-size: 25rpx; animation-delay: -.75s; }
+.loader-message { display: block; margin-top: 6rpx; font-size: 25rpx; }
+.loader-dots { display: flex; justify-content: center; gap: 10rpx; margin-top: 18rpx; }
+.loader-dot { width: 10rpx; height: 10rpx; background: #7e9c8c; border-radius: 50%; animation: loader-dot 1.15s ease-in-out infinite; }
+.loader-dot.dot-second { animation-delay: .14s; }
+.loader-dot.dot-third { animation-delay: .28s; }
+@keyframes loader-breathe { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9rpx) rotate(1deg); } }
+@keyframes loader-twinkle { 0%,100% { opacity: .25; transform: scale(.72) rotate(-9deg); } 50% { opacity: 1; transform: scale(1.14) rotate(8deg); } }
+@keyframes loader-dot { 0%,60%,100% { opacity: .28; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-8rpx); } }

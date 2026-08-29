@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/onboarding/onboarding",
+    "pages/chat/chat",
+    "pages/growth/growth",
+    "pages/history/history",
+    "pages/profile/profile",
+    "pages/memories/memories",
+    "pages/alerts/alerts",
+    "pages/teacher-dashboard/teacher-dashboard",
+    "pages/needs/needs",
+    "pages/admin-dashboard/admin-dashboard",
+    "pages/family-letter/family-letter",
+    "pages/family-letter-view/family-letter-view",
+    "pages/help/help",
+    "pages/care-case/care-case",
+    "pages/demo/demo"
+  ],
+  "window": {
+    "navigationBarTitleText": "山隅星途",
+    "navigationBarBackgroundColor": "#FFF9F0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F4EE",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#81796C",
+    "selectedColor": "#4F7662",
+    "backgroundColor": "#FFFCF7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "陪伴"
+      },
+      {
+        "pagePath": "pages/growth/growth",
+        "text": "成长"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "usingComponents": {
+    "star-loader": "/components/star-loader/star-loader"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

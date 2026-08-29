@@ -1,0 +1,26 @@
+.alerts-page { padding-top: 32rpx; }
+.alert-intro { display: flex; align-items: center; gap: 22rpx; padding: 12rpx 4rpx 38rpx; }
+.alert-icon { display: flex; width: 84rpx; height: 84rpx; flex: none; align-items: center; justify-content: center; background: #f9dddd; border-radius: 28rpx; color: #b73535; font-size: 44rpx; font-weight: 700; }
+.alert-intro-text { flex: 1; }
+.alert-title { display: block; margin-bottom: 8rpx; font-size: 36rpx; font-weight: 650; }
+.alert-description { color: #81796c; font-size: 24rpx; line-height: 1.55; }
+.state-copy { padding: 25vh 0; color: #81796c; text-align: center; }
+.permission-card { padding: 36rpx 30rpx; }
+.permission-title { display: block; margin-bottom: 16rpx; font-size: 32rpx; font-weight: 600; }
+.permission-copy { color: #70695f; font-size: 26rpx; line-height: 1.7; }
+.permission-button { margin-top: 32rpx; font-size: 28rpx; }
+.status-row { display: flex; align-items: center; gap: 14rpx; margin-bottom: 24rpx; color: #4f7662; font-size: 26rpx; }
+.status-dot { width: 16rpx; height: 16rpx; background: #5c9875; border-radius: 50%; }
+.empty-card { padding: 70rpx 30rpx; text-align: center; }
+.empty-title { display: block; margin-bottom: 12rpx; font-weight: 600; }
+.empty-copy { color: #81796c; font-size: 25rpx; }
+.alert-list { display: flex; flex-direction: column; gap: 22rpx; }
+.alert-card { padding: 28rpx; border-color: #efd0cc; }
+.alert-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22rpx; }
+.red-badge { padding: 8rpx 16rpx; background: #f9dddd; border-radius: 999rpx; color: #b73535; font-size: 22rpx; font-weight: 600; }
+.alert-time { color: #9a9186; font-size: 22rpx; }
+.student-name { display: block; margin-bottom: 14rpx; font-weight: 600; }
+.alert-excerpt { display: block; color: #4f4b43; line-height: 1.65; }
+.alert-action { display: block; margin-top: 22rpx; padding-top: 20rpx; border-top: 1rpx solid #f0e1df; color: #985454; font-size: 24rpx; line-height: 1.6; }
+.error-message { display: block; margin-top: 24rpx; color: #b64b4b; font-size: 26rpx; }
+.footnote { display: block; margin-top: 30rpx; color: #91897e; font-size: 22rpx; line-height: 1.65; text-align: center; }

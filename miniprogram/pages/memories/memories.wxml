@@ -1,0 +1,22 @@
+<view class="page-shell memories-page">
+  <view class="memory-intro">
+    <text class="memory-title">小星记得的我</text>
+    <text class="memory-copy">小星每累计约 4 轮对话整理一次有长期价值的信息。你可以随时删除，删除后不再用于对话。</text>
+  </view>
+
+  <star-loader wx:if="{{loading}}" message="正在找出小星记得的事…" />
+  <view wx:elif="{{errorMessage}}" class="state-copy error-copy">{{errorMessage}}</view>
+  <view wx:elif="{{memories.length === 0}}" class="card empty-card">
+    <text class="empty-title">还没有长期记忆</text>
+    <text class="empty-copy">多聊几次后，真正重要的兴趣、人和目标会出现在这里。</text>
+  </view>
+  <view wx:else class="memory-list">
+    <view wx:for="{{memories}}" wx:key="_id" class="card memory-card">
+      <view class="memory-main">
+        <text class="type-label">{{item.typeLabel}}</text>
+        <text class="memory-content">{{item.content}}</text>
+      </view>
+      <button class="delete-button" loading="{{deletingId === item._id}}" disabled="{{deletingId}}" data-id="{{item._id}}" bindtap="requestDelete">删除</button>
+    </view>
+  </view>
+</view>

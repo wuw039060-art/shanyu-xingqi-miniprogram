@@ -1,0 +1,9 @@
+<view class="star-loader {{compact ? 'compact' : ''}}" role="status">
+  <view class="loader-sky" aria-hidden="true">
+    <text class="loader-orbit orbit-one">✦</text>
+    <text class="loader-orbit orbit-two">★</text>
+    <view class="loader-friend"><text class="loader-face">•ᴗ•</text></view>
+  </view>
+  <text class="loader-message">{{message}}</text>
+  <view class="loader-dots" aria-hidden="true"><view class="loader-dot dot-first"></view><view class="loader-dot dot-second"></view><view class="loader-dot dot-third"></view></view>
+</view>

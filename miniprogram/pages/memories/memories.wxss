@@ -1,0 +1,15 @@
+.memories-page { padding-top: 32rpx; }
+.memory-intro { padding: 10rpx 6rpx 38rpx; }
+.memory-title { display: block; margin-bottom: 16rpx; font-size: 42rpx; font-weight: 650; }
+.memory-copy { color: #81796c; font-size: 25rpx; line-height: 1.7; }
+.state-copy { padding: 26vh 0; color: #81796c; text-align: center; }
+.error-copy { color: #b64b4b; }
+.empty-card { padding: 70rpx 30rpx; text-align: center; }
+.empty-title { display: block; margin-bottom: 14rpx; font-weight: 600; }
+.empty-copy { color: #81796c; font-size: 25rpx; line-height: 1.65; }
+.memory-list { display: flex; flex-direction: column; gap: 18rpx; }
+.memory-card { display: flex; align-items: center; gap: 20rpx; padding: 26rpx; }
+.memory-main { min-width: 0; flex: 1; }
+.type-label { display: inline-block; margin-bottom: 13rpx; padding: 7rpx 14rpx; background: #edf3ef; border-radius: 999rpx; color: #4f7662; font-size: 21rpx; }
+.memory-content { display: block; color: #3f463f; line-height: 1.65; }
+.delete-button { width: 120rpx; flex: none; margin: 0; color: #a45555; background: #fff0ed; font-size: 24rpx; line-height: 66rpx; }

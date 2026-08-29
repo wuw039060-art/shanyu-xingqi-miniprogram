@@ -1,0 +1,46 @@
+.loading-state { padding-top: 30vh; text-align: center; color: #81796c; }
+.onboarding-page { position: relative; overflow: hidden; transition: background-color .25s ease; }
+.theme-junior_playful { background: linear-gradient(180deg, #fff7df 0%, #eff9f2 100%); }
+.theme-primary_warm { background: linear-gradient(180deg, #fff8ee 0%, #f1f6ef 100%); }
+.theme-middle_calm { color: #25342d; background: linear-gradient(180deg, #edf2ef 0%, #f7f4ee 75%); }
+.theme-decor { position: absolute; inset: 0; pointer-events: none; }
+.decor-star, .decor-cloud, .decor-leaf, .decor-sun { position: absolute; opacity: .42; }
+.decor-star { color: #f2aa5f; font-size: 42rpx; animation: float-soft 4.8s ease-in-out infinite; }
+.star-one { top: 74rpx; right: 70rpx; }
+.star-two { top: 196rpx; left: 28rpx; color: #7fb69a; animation-delay: -1.4s; }
+.decor-cloud { top: 116rpx; right: 16rpx; color: #8fb6c7; font-size: 78rpx; animation: drift-soft 7s ease-in-out infinite; }
+.decor-leaf { top: 96rpx; right: 46rpx; color: #78a287; font-size: 54rpx; }
+.decor-sun { top: 180rpx; left: 26rpx; color: #dba45d; font-size: 42rpx; opacity: .28; }
+.title-face { color: #d48854; font-size: 34rpx; }
+.theme-middle_calm .intro-kicker { color: #557465; letter-spacing: 4rpx; }
+.theme-middle_calm .form-card { border-radius: 20rpx; box-shadow: 0 8rpx 24rpx rgba(39, 57, 48, .06); }
+@keyframes float-soft { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12rpx) rotate(5deg); } }
+@keyframes drift-soft { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-18rpx); } }
+.intro { padding: 28rpx 12rpx 42rpx; }
+.intro-kicker { display: block; margin-bottom: 18rpx; color: #c47d5d; font-size: 24rpx; letter-spacing: 6rpx; }
+.intro-title { display: block; margin-bottom: 18rpx; font-size: 52rpx; font-weight: 650; }
+.intro-copy { color: #70695f; font-size: 28rpx; line-height: 1.7; }
+.form-card { padding: 20rpx 32rpx 36rpx; }
+.avatar-field { display: flex; align-items: center; gap: 22rpx; padding: 22rpx 0; border-bottom: 1rpx solid #eee7dc; }
+.avatar-picker { display: flex; width: 104rpx; height: 104rpx; flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; overflow: hidden; color: #557866; background: #e4eee7; border-radius: 34rpx; font-size: 42rpx; line-height: 104rpx; }
+.avatar-picker image { width: 100%; height: 100%; }
+.avatar-field .field-label { margin-bottom: 8rpx; }
+.avatar-copy { color: #958d82; font-size: 22rpx; }
+.field { display: block; padding: 24rpx 0; border-bottom: 1rpx solid #eee7dc; }
+.last-field { border-bottom: 0; }
+.field-label { display: block; margin-bottom: 14rpx; color: #4f4b43; font-size: 26rpx; font-weight: 600; }
+.optional { color: #a39a8e; font-size: 22rpx; font-weight: 400; }
+.field-input { box-sizing: border-box; width: 100%; min-height: 76rpx; padding: 18rpx 20rpx; background: #f8f4ed; border-radius: 16rpx; font-size: 30rpx; }
+.picker-value { line-height: 40rpx; }
+.placeholder { color: #aaa39a; }
+.error-message { margin: 18rpx 0 0; color: #b64b4b; font-size: 26rpx; }
+.submit-button { margin-top: 30rpx; font-size: 30rpx; font-weight: 600; }
+.privacy-copy { display: block; padding: 28rpx 20rpx; color: #91897e; font-size: 22rpx; line-height: 1.6; text-align: center; }
+.subscription-step { display: flex; min-height: 78vh; align-items: center; flex-direction: column; justify-content: center; text-align: center; }
+.notice-icon { display: flex; width: 108rpx; height: 108rpx; align-items: center; justify-content: center; margin-bottom: 30rpx; background: #dbe8df; border-radius: 50%; color: #456b57; font-size: 52rpx; }
+.notice-title { margin-bottom: 20rpx; font-size: 44rpx; font-weight: 650; }
+.notice-copy { max-width: 620rpx; color: #70695f; font-size: 28rpx; line-height: 1.75; }
+.notice-button { width: 100%; margin-top: 50rpx; font-size: 30rpx; }
+.skip-button { width: 100%; margin-top: 18rpx; color: #70695f; background: transparent; font-size: 28rpx; }
+.notice-error { margin-top: 18rpx; }
+.notice-footnote { margin-top: 30rpx; color: #91897e; font-size: 22rpx; line-height: 1.6; }

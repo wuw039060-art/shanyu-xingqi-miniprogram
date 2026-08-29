@@ -1,0 +1,22 @@
+.login-page { box-sizing: border-box; min-height: 100vh; padding: calc(120rpx + env(safe-area-inset-top)) 32rpx calc(40rpx + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #fff8ee 0%, #f7f4ee 45%); }
+.brand-block { padding: 30rpx 12rpx 54rpx; }
+.brand-kicker { display: block; margin-bottom: 18rpx; color: #c47d5d; font-size: 24rpx; letter-spacing: 7rpx; }
+.brand-title { display: block; margin-bottom: 18rpx; font-size: 52rpx; font-weight: 650; }
+.brand-copy { color: #70695f; font-size: 27rpx; line-height: 1.7; }
+.checking { padding: 120rpx 0; color: #81796c; text-align: center; }
+.demo-button { margin: -22rpx 0 28rpx; color: #fff; background: linear-gradient(135deg,#4f7662,#739d84); border-radius: 22rpx; font-size: 30rpx; font-weight: 650; line-height: 92rpx; box-shadow: 0 16rpx 36rpx rgba(79,118,98,.2); }
+.login-card { padding: 30rpx 32rpx 34rpx; }
+.form-title { display: block; margin-bottom: 16rpx; font-size: 34rpx; font-weight: 650; }
+.role-switch { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12rpx; margin: 18rpx 0 8rpx; padding: 8rpx; overflow: hidden; background: #f1ece4; border-radius: 18rpx; }
+.role-option { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0 8rpx; overflow: hidden; color: #756e64; background: transparent; border: 2rpx solid transparent; border-radius: 14rpx; font-size: 25rpx; line-height: 62rpx; white-space: nowrap; }
+.role-option.selected { color: #365846; background: #fffdf9; border-color: #d9e5dc; box-shadow: inset 0 0 0 1rpx rgba(76, 104, 87, 0.05); font-weight: 600; }
+.field { display: block; padding: 22rpx 0; border-bottom: 1rpx solid #eee7dc; }
+.last-field { border-bottom: 0; }
+.field-label { display: block; margin-bottom: 12rpx; color: #4f4b43; font-size: 25rpx; font-weight: 600; }
+.field-input { box-sizing: border-box; width: 100%; min-height: 76rpx; padding: 18rpx 20rpx; background: #f8f4ed; border-radius: 16rpx; font-size: 29rpx; }
+.error-message { display: block; margin-top: 14rpx; color: #b64b4b; font-size: 25rpx; }
+.invite-field { margin-top: 4rpx; }
+.invite-tip { display: block; margin-top: 10rpx; color: #91897e; font-size: 21rpx; line-height: 1.55; }
+.login-button { margin-top: 28rpx; font-size: 30rpx; font-weight: 600; }
+.mode-button { margin-top: 16rpx; color: #4f7662; background: transparent; font-size: 25rpx; }
+.teacher-note { display: block; margin-top: 22rpx; color: #91897e; font-size: 21rpx; line-height: 1.6; text-align: center; }

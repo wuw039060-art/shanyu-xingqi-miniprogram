@@ -1,0 +1,40 @@
+<view class="page-shell alerts-page">
+  <view class="alert-intro">
+    <view class="alert-icon">!</view>
+    <view class="alert-intro-text">
+      <text class="alert-title">红色紧急预警</text>
+      <text class="alert-description">仅在对话中出现需要立即关注的情况时发送。</text>
+    </view>
+  </view>
+
+  <star-loader wx:if="{{loading}}" message="正在核对预警状态…" />
+  <view wx:else>
+    <view wx:if="{{!active}}" class="card permission-card">
+      <text class="permission-title">是否接收紧急预警通知？</text>
+      <text class="permission-copy">点击后由微信弹出授权框。不需要密码，不接收也不影响看板使用。</text>
+      <button class="primary-button permission-button" loading="{{subscribing}}" disabled="{{subscribing || !configured}}" bindtap="enableNotifications">
+        {{configured ? '接收紧急预警通知' : '通知模板待配置'}}
+      </button>
+    </view>
+
+    <view wx:else>
+      <view class="status-row"><view class="status-dot"></view><text>{{deliveryReady ? '账号已开启，当前推送授权可用' : '账号已开启，当前需要补充一次微信推送授权'}}</text></view>
+      <button wx:if="{{!deliveryReady}}" class="primary-button permission-button" loading="{{subscribing}}" disabled="{{subscribing || !configured}}" bindtap="enableNotifications">补充推送授权</button>
+      <view wx:if="{{alerts.length === 0}}" class="card empty-card">
+        <text class="empty-title">暂无红色预警</text>
+        <text class="empty-copy">当前没有需要立即处理的记录。</text>
+      </view>
+      <view wx:else class="alert-list">
+        <view wx:for="{{alerts}}" wx:key="_id" class="card alert-card">
+          <view class="alert-card-head"><text class="red-badge">红色预警</text><text class="alert-time">{{item.createdAtText}}</text></view>
+          <text class="student-name">{{item.studentNickname || '当前用户'}} {{item.studentGrade || ''}}</text>
+          <text class="alert-excerpt">{{item.contentExcerpt || '检测到需要立即关注的对话。'}}</text>
+          <text class="alert-action">请立即关注当前状况，必要时联系监护人或紧急服务。</text>
+        </view>
+      </view>
+    </view>
+
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+    <text class="footnote">账号的开启状态会跨登录保留。受微信一次性订阅规则限制，成功推送后可能需要补充一次授权。</text>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<view class="admin-page">
+  <view class="admin-header">
+    <view><text class="kicker">项目管理员</text><text class="title">需求洞察与资源对接</text><text class="copy">只展示匿名汇总，不展示学生聊天、成长星图或个人身份。</text></view>
+    <button class="logout" bindtap="logout">退出</button>
+  </view>
+  <star-loader wx:if="{{loading}}" message="正在汇总项目数据…" />
+  <view wx:else>
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+    <view class="summary-grid">
+      <view class="summary"><text class="number">{{dashboard.insight.participantCount}}</text><text>参与儿童</text></view>
+      <view class="summary"><text class="number">{{dashboard.insight.thisMonthCount}}</text><text>本月新增心愿</text></view>
+      <view class="summary"><text class="number">{{dashboard.insight.statusCounts.pending}}</text><text>待对接</text></view>
+      <view class="summary"><text class="number">{{dashboard.insight.statusCounts.resolved}}</text><text>已完成对接</text></view>
+    </view>
+
+    <view class="card invite-card">
+      <text class="section-title">一次性教师邀请码</text>
+      <text class="section-copy">每个邀请码只能注册一个教师账号，7 天后过期。</text>
+      <view wx:if="{{invite}}" class="invite-result" bindtap="copyInvite"><text>{{invite.code}}</text><text class="copy-action">复制</text></view>
+      <button wx:else class="primary-button" loading="{{creatingInvite}}" disabled="{{creatingInvite}}" bindtap="createInvite">生成邀请码</button>
+    </view>
+    <view class="card demo-seed-card"><text class="section-title">比赛演示数据</text><text class="section-copy">幂等创建 3 位虚构学生、关爱人员、项目管理员及完整故事数据。所有记录都标记为“演示数据”。</text><button class="primary-button" loading="{{seedingDemo}}" disabled="{{seedingDemo}}" bindtap="seedDemoData">初始化 / 修复演示数据</button></view>
+
+    <view class="card need-card">
+      <text class="section-title">热门物资心愿</text>
+      <view wx:if="{{dashboard.needs.material.categories.length === 0}}" class="empty">暂无数据</view>
+      <view wx:for="{{dashboard.needs.material.categories}}" wx:key="key" class="group-row"><view class="bar-row"><text class="bar-label">{{item.label}}</text><view class="bar-track"><view class="bar-fill material" style="width: {{item.width}}%;"></view></view><text class="bar-count">{{item.count}}</text></view><view class="group-actions"><button data-kind="material" data-category="{{item.key}}" data-status="in_progress" bindtap="setGroupStatus">开始对接</button><button data-kind="material" data-category="{{item.key}}" data-status="resolved" bindtap="setGroupStatus">标记满足</button></view></view>
+      <view class="keywords"><text wx:for="{{dashboard.needs.material.keywords}}" wx:key="key" class="keyword">{{item.key}} · {{item.count}}</text></view>
+    </view>
+
+    <view class="card need-card">
+      <text class="section-title">课程与成长活动</text>
+      <view wx:if="{{dashboard.needs.teaching.categories.length === 0}}" class="empty">暂无数据</view>
+      <view wx:for="{{dashboard.needs.teaching.categories}}" wx:key="key" class="group-row"><view class="bar-row"><text class="bar-label">{{item.label}}</text><view class="bar-track"><view class="bar-fill teaching" style="width: {{item.width}}%;"></view></view><text class="bar-count">{{item.count}}</text></view><view class="group-actions"><button data-kind="teaching" data-category="{{item.key}}" data-status="in_progress" bindtap="setGroupStatus">开始对接</button><button data-kind="teaching" data-category="{{item.key}}" data-status="resolved" bindtap="setGroupStatus">标记满足</button></view></view>
+      <view class="keywords"><text wx:for="{{dashboard.needs.teaching.keywords}}" wx:key="key" class="keyword">{{item.key}} · {{item.count}}</text></view>
+    </view>
+    <view class="connection-note">这些匿名需求可用于未来对接学校、儿童之家、公益组织、志愿服务团队或社工机构；当前界面不代表已与任何机构建立合作。</view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+.history-page { padding-top: 24rpx; }
+.history-heading { padding: 10rpx 8rpx 34rpx; }
+.history-title { display: block; margin-bottom: 10rpx; font-size: 42rpx; font-weight: 650; }
+.history-copy { color: #81796c; font-size: 26rpx; }
+.state-copy { padding: 24vh 0; color: #81796c; text-align: center; }
+.error-copy { color: #b64b4b; }
+.empty-card { padding: 54rpx 32rpx; color: #81796c; line-height: 1.7; text-align: center; }
+.conversation-list { display: flex; flex-direction: column; gap: 18rpx; }
+.conversation-card { position: relative; padding: 28rpx 70rpx 28rpx 28rpx; }
+.conversation-title { display: block; margin-bottom: 10rpx; font-size: 30rpx; font-weight: 600; }
+.conversation-preview { display: -webkit-box; overflow: hidden; color: #81796c; font-size: 25rpx; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.conversation-arrow { position: absolute; top: 50%; right: 26rpx; color: #aaa197; font-size: 44rpx; transform: translateY(-50%); }

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小星",
+  "usingComponents": {
+    "chat-composer": "/components/chat-composer/chat-composer"
+  }
+}

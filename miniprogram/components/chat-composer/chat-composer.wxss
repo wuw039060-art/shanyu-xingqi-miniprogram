@@ -1,0 +1,13 @@
+.composer-wrap { position: relative; }
+.composer-error { margin: -4rpx 0 12rpx; color: #a44545; font-size: 23rpx; text-align: center; }
+.composer-row { display: flex; align-items: center; gap: 12rpx; }
+.mode-button { width: 76rpx; min-width: 76rpx; max-width: 76rpx; height: 76rpx; flex: 0 0 76rpx; margin: 0; padding: 0; color: #4f7662; background: #edf3ef; border-radius: 50%; font-size: 21rpx; line-height: 76rpx; }
+.main-input-area { width: 0; min-width: 0; flex: 1 1 auto; }
+.composer-input { box-sizing: border-box; width: 100%; min-height: 76rpx; max-height: 220rpx; padding: 17rpx 20rpx; background: #f3efe8; border-radius: 22rpx; font-size: 28rpx; line-height: 42rpx; }
+.hold-button { width: 100%; height: 76rpx; margin: 0; padding: 0; color: #4f5d53; background: #f3efe8; border-radius: 22rpx; font-size: 27rpx; line-height: 76rpx; }
+.hold-button.recording { color: #fff; background: #6c8a78; }
+.hold-button.cancelled { background: #b7665d; }
+.send-button { width: 96rpx; min-width: 96rpx; max-width: 96rpx; height: 70rpx; flex: 0 0 96rpx; margin: 0; padding: 0; color: #fff; background: #4f7662; border-radius: 20rpx; font-size: 24rpx; line-height: 70rpx; }
+.send-button.button-disabled, .mode-button.button-disabled, .hold-button.button-disabled { color: #aaa39a; background: #e6e1da; }
+.recording-tip { position: absolute; right: 50%; bottom: 108rpx; padding: 18rpx 26rpx; color: #fff; background: rgba(50, 60, 53, 0.88); border-radius: 18rpx; font-size: 24rpx; transform: translateX(50%); white-space: nowrap; }
+.cancel-tip { background: rgba(158, 72, 63, 0.92); }

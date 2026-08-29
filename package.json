@@ -1,0 +1,14 @@
+{
+  "name": "shanyu-xingtu-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "山隅星途——面向小学高年级和初中生的 AI 成长陪伴微信小程序体验版",
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "validate": "node scripts/validate-project.js",
+    "account:create": "node scripts/generate-account.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

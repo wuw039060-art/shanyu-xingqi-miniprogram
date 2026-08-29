@@ -1,0 +1,87 @@
+<view class="dashboard-page">
+  <view class="dashboard-header">
+    <view>
+      <text class="dashboard-kicker">教师端 · 关爱闭环</text>
+      <text class="dashboard-title">{{session.displayName || '关爱工作台'}}</text>
+      <text class="dashboard-copy">这里只展示必要的风险摘要和关爱进度，不展示学生与 AI 的对话原文。</text>
+    </view>
+    <button class="logout-button" bindtap="logout">退出</button>
+  </view>
+
+  <star-loader wx:if="{{loading}}" message="正在整理学生看板…" />
+  <view wx:else>
+    <view class="summary-grid">
+      <view class="summary-card"><text class="summary-value">{{dashboard.summary.studentCount}}</text><text class="summary-label">名下学生</text></view>
+      <view class="summary-card yellow"><text class="summary-value">{{dashboard.summary.statusCounts.pending}}</text><text class="summary-label">待跟进</text></view>
+      <view class="summary-card orange"><text class="summary-value">{{dashboard.summary.statusCounts.in_progress + dashboard.summary.statusCounts.watching}}</text><text class="summary-label">跟进中</text></view>
+      <view class="summary-card red"><text class="summary-value">{{dashboard.summary.highPriorityCount}}</text><text class="summary-label">高优先级</text></view>
+    </view>
+
+    <view class="card notification-card">
+      <view class="notification-copy-wrap">
+        <text class="section-title">手机红色预警通知</text>
+        <text class="section-copy">{{notificationActive ? (notificationReady ? '账号已开启，当前具备一次微信红色预警推送授权。' : '账号会一直保持开启；上一次微信推送授权已使用，请补充一次授权。') : '点击按钮后在微信弹窗中选择“允许”即可，账号会记住你的选择。'}}</text>
+      </view>
+      <view wx:if="{{notificationActive && notificationReady}}" class="enabled-badge">已开启</view>
+      <button wx:else class="primary-button subscribe-button" loading="{{subscribing}}" disabled="{{subscribing || !notificationConfigured}}" bindtap="enableNotifications">
+        {{notificationConfigured ? (notificationActive ? '补充推送授权' : '接收预警通知') : '通知模板待配置'}}
+      </button>
+    </view>
+
+    <view class="section-block">
+      <text class="section-heading">添加学生</text>
+      <view class="card add-student-card">
+        <input class="student-input" placeholder="输入学生登录账号" value="{{studentUsername}}" bindinput="onStudentUsernameInput" confirm-type="done" bindconfirm="addStudent" />
+        <button class="add-button" loading="{{adding}}" disabled="{{adding}}" bindtap="addStudent">添加</button>
+      </view>
+    </view>
+
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+
+    <view class="section-block">
+      <text class="section-heading">我的学生</text>
+      <view wx:if="{{dashboard.students.length === 0}}" class="card empty-card">还没有添加学生。</view>
+      <view wx:else class="student-list">
+        <view wx:for="{{dashboard.students}}" wx:key="studentId" class="card student-card">
+          <view class="student-avatar">{{item.avatarText}}</view>
+          <view class="student-main">
+            <text class="student-name">{{item.displayName}}</text>
+            <text class="student-meta">{{item.grade || '年级未填'}} {{item.className || ''}} · @{{item.username}}</text>
+          </view>
+          <view class="student-side">
+            <text class="student-alert-count {{item.alertLevelClass}}">{{item.alertStatusText}}</text>
+            <button class="remove-student-button" data-id="{{item.studentId}}" data-name="{{item.displayName}}" bindtap="requestRemoveStudent">移除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-block">
+      <text class="section-heading">关爱事项</text>
+      <view wx:if="{{dashboard.alerts.length === 0}}" class="card empty-card">暂无相关预警。</view>
+      <view wx:else class="alert-list">
+        <view wx:for="{{dashboard.alerts}}" wx:key="_id" class="card alert-card {{item.levelClass}} {{item.isPending ? 'alert-open' : ''}}">
+          <view class="alert-head">
+            <text class="level-badge {{item.levelClass}}">{{item.levelText}}</text>
+            <text class="alert-status">{{item.statusText}}</text>
+          </view>
+          <text class="alert-student">{{item.studentNickname || '学生'}} {{item.studentGrade || ''}}</text>
+          <text class="alert-source">来源：{{item.sourceText}}</text>
+          <text class="alert-summary">{{item.summary || 'AI 识别到需要关注的风险信号。'}}</text>
+          <view wx:if="{{item.riskAssessment}}" class="risk-detail">
+            <view class="risk-detail-head"><text>AI 风险研判</text><text class="urgency">紧迫程度：{{item.riskAssessment.urgency}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">风险性质</text><text>{{item.riskAssessment.intent}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">实施情况</text><text>{{item.riskAssessment.plan}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">地点风险</text><text>{{item.riskAssessment.locationRisk}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">危险物品</text><text>{{item.riskAssessment.means}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">成人陪伴</text><text>{{item.riskAssessment.adultPresence}}</text></view>
+            <view class="risk-detail-row"><text class="risk-label">求助进展</text><text>{{item.riskAssessment.helpStatus}}</text></view>
+          </view>
+          <text wx:if="{{item.signalCount > 1}}" class="signal-count">同一次危机已更新 {{item.signalCount}} 次，当前展示最新研判。</text>
+          <text class="alert-time">{{item.createdAtText}}</text>
+          <view class="care-buttons"><button wx:if="{{item.isPending}}" class="ack-button" loading="{{acknowledgingIds[item._id]}}" disabled="{{acknowledgingIds[item._id]}}" data-id="{{item._id}}" bindtap="acknowledgeAlert">开始跟进</button><button class="detail-button" data-id="{{item._id}}" bindtap="openCareCase">查看关爱记录</button></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

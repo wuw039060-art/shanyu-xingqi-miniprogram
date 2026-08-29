@@ -1,0 +1,19 @@
+<view class="growth-page">
+  <view class="mountain-sky" aria-hidden="true"><text>✦</text><view class="mountain one"></view><view class="mountain two"></view></view>
+  <view class="growth-header"><text class="kicker">我的成长空间</text><text class="title">看见成长，也把它带到生活里</text><text class="copy">成长星图记录你的变化；下面的成长连接帮助你把这些变化告诉家人、变成行动和心愿。</text></view>
+  <star-loader wx:if="{{loading}}" message="正在点亮成长星图…" />
+  <view wx:elif="{{errorMessage}}" class="state-copy error-copy">{{errorMessage}}</view>
+  <view wx:else>
+    <view class="zone-header"><text class="zone-kicker">01 · 成长星图</text><text class="zone-title">一点一点，长成自己的星图</text><text class="zone-copy">这里只放小星帮你整理的喜欢、进步、努力、开心和普通困扰。</text></view>
+    <view class="growth-map-zone">
+      <view wx:if="{{!hasGrowth}}" class="card empty-growth"><text class="empty-star">★</text><text class="section-title">这里会慢慢长出你的成长星图</text><text class="muted">和小星聊聊喜欢的事、最近的进步和想做的事情吧。</text><button class="primary-button" bindtap="goChat">去和小星聊聊</button></view>
+      <view wx:for="{{groups}}" wx:key="key" class="card growth-card"><text class="section-title">{{item.title}}</text><view wx:if="{{!item.items.length}}" class="muted">还没有，慢慢来。</view><view wx:for="{{item.items}}" wx:for-item="memory" wx:key="_id" class="memory-row"><text>✦ {{memory.content}}</text><button data-id="{{memory._id}}" bindtap="deleteMemory">删除</button></view></view>
+    </view>
+    <view class="zone-header connection-header"><text class="zone-kicker">02 · 成长连接</text><text class="zone-title">把成长带到家人和真实生活</text><text class="zone-copy">这里是行动与连接工具，不属于成长星图本身。</text></view>
+    <view class="connection-zone">
+      <view class="card bridge-card" bindtap="openLetter"><text class="bridge-icon">✉</text><view><text class="section-title">星桥</text><text class="muted">把这一周，告诉远方的家人</text></view><text class="arrow">›</text></view>
+      <view class="card task-card"><text class="section-title">今日小成长</text><text class="task-copy">{{dailyTask}}</text><text class="muted">可以做，也可以忽略，不需要签到。</text></view>
+      <view class="card wish-card" bindtap="openNeeds"><text class="section-title">我的小小心愿</text><text class="muted">想看的书、想学的课程、想参加的活动，都可以告诉我们。</text><text class="arrow">›</text></view>
+    </view>
+  </view>
+</view>

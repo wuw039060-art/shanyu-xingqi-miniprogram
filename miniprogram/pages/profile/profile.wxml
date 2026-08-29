@@ -1,0 +1,33 @@
+<view class="page-shell profile-page">
+  <star-loader wx:if="{{loading}}" message="正在整理你的资料…" />
+  <view wx:elif="{{errorMessage}}" class="state-copy error-copy">{{errorMessage}}</view>
+  <view wx:elif="{{profile}}">
+    <view class="profile-header">
+      <view class="avatar"><image wx:if="{{profile.avatarUrl}}" src="{{profile.avatarUrl}}" mode="aspectFill"/><text wx:else>{{avatarText}}</text></view>
+      <view>
+        <text class="profile-name">{{profile.nickname}}</text>
+        <text class="muted">{{profile.grade}}</text>
+      </view>
+    </view>
+
+    <view class="card info-card">
+      <view class="info-row"><text class="info-label">学校</text><text>{{profile.school || '未填写'}}</text></view>
+      <view class="info-row"><text class="info-label">班级</text><text>{{profile.className || '未填写'}}</text></view>
+      <button class="plain-button" bindtap="editProfile">修改资料</button>
+    </view>
+
+    <view class="card menu-card" bindtap="openMemories">
+      <view>
+        <text class="menu-title">小星记得的我</text>
+        <text class="menu-copy">查看和删除长期记忆</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="card menu-card" bindtap="openHistory">
+      <view><text class="menu-title">以前聊过的</text><text class="menu-copy">查看只属于你的聊天历史</text></view><text class="menu-arrow">›</text>
+    </view>
+
+    <button class="logout-profile-button" bindtap="logout">退出当前账号</button>
+  </view>
+</view>

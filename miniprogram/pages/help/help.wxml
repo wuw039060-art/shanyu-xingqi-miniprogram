@@ -1,0 +1,5 @@
+<view class="help-page">
+  <view class="quiet-star" aria-hidden="true">•ᴗ•</view>
+  <view wx:if="{{submitted}}" class="card success-card"><text class="success-title">已经告诉你的关爱人员</text><text class="copy">如果你愿意，也可以继续和小星说说发生了什么。</text><button class="primary-button" bindtap="tellXiaoxing">继续告诉小星</button><text class="emergency">如果危险正在发生，请马上找身边可信任的大人，并拨打 110、120；心理援助可以拨打 12356。小程序不能替代紧急服务。</text></view>
+  <view wx:else><text class="title">发生什么了？</text><text class="copy">你可以告诉我们，我们会尽力帮你找到合适的人。</text><view class="option-list"><view wx:for="{{options}}" wx:key="key" class="option {{selected === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="choose"><text>{{item.label}}</text><text>›</text></view></view><textarea class="detail" maxlength="120" placeholder="愿意的话，可以再说一点（选填）" value="{{detail}}" bindinput="onDetail" /><text wx:if="{{errorMessage}}" class="error">{{errorMessage}}</text><button class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">告诉关爱人员</button><button class="plain" bindtap="tellXiaoxing">直接告诉小星</button><text class="emergency">紧急危险请直接寻求身边成年人帮助，并拨打 110 或 120。</text></view>
+</view>

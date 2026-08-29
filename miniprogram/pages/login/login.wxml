@@ -1,0 +1,43 @@
+<view class="login-page">
+  <view class="brand-block">
+    <text class="brand-kicker">山隅星途</text>
+    <text class="brand-title">欢迎回来</text>
+    <text class="brand-copy">学生和教师使用同一个入口，登录后会自动进入对应页面。</text>
+  </view>
+
+  <button wx:if="{{!checking}}" class="demo-button" bindtap="openDemo">一分钟体验</button>
+
+  <star-loader wx:if="{{checking}}" message="正在确认登录状态…" />
+  <view wx:else class="card login-card">
+    <text class="form-title">{{mode === 'login' ? '账号登录' : (registerRole === 'teacher' ? '创建教师账号' : '创建学生账号')}}</text>
+    <view wx:if="{{mode === 'register'}}" class="role-switch">
+      <button class="role-option {{registerRole === 'student' ? 'selected' : ''}}" data-role="student" bindtap="chooseRegisterRole">我是学生</button>
+      <button class="role-option {{registerRole === 'teacher' ? 'selected' : ''}}" data-role="teacher" bindtap="chooseRegisterRole">我是教师</button>
+    </view>
+    <label wx:if="{{mode === 'register'}}" class="field">
+      <text class="field-label">昵称</text>
+      <input class="field-input" maxlength="20" placeholder="例如：小雨" value="{{displayName}}" data-field="displayName" bindinput="onInput" />
+    </label>
+    <label class="field">
+      <text class="field-label">账号</text>
+      <input class="field-input" maxlength="32" placeholder="4‑32 位字母或数字" value="{{username}}" data-field="username" bindinput="onInput" />
+    </label>
+    <label class="field last-field">
+      <text class="field-label">密码</text>
+      <input class="field-input" password maxlength="64" placeholder="至少 8 个字符" value="{{password}}" data-field="password" bindinput="onInput" confirm-type="done" bindconfirm="submit" />
+    </label>
+    <label wx:if="{{mode === 'register' && registerRole === 'teacher'}}" class="field last-field invite-field">
+      <text class="field-label">一次性教师邀请码</text>
+      <input class="field-input" maxlength="32" placeholder="由项目管理员提供" value="{{inviteCode}}" data-field="inviteCode" bindinput="onInput" />
+      <text class="invite-tip">邀请码使用后立即失效，学生账号不能获得教师权限。</text>
+    </label>
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+    <button class="primary-button login-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+      {{mode === 'login' ? '登录' : '创建账号并继续'}}
+    </button>
+    <button class="mode-button" disabled="{{submitting}}" bindtap="switchMode">
+      {{mode === 'login' ? '首次使用？创建账号' : '已有账号，返回登录'}}
+    </button>
+    <text class="teacher-note">教师注册必须使用项目管理员签发的一次性邀请码。</text>
+  </view>
+</view>

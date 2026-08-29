@@ -1,0 +1,66 @@
+<view class="chat-page theme-{{ageTheme}}">
+  <view class="cartoon-scene" aria-hidden="true">
+    <block wx:if="{{ageTheme === 'junior_playful'}}">
+      <view class="cartoon-moon"><text>★</text></view>
+      <view class="cartoon-cloud cloud-one"><view class="cloud-puff cloud-puff-left"></view><view class="cloud-puff cloud-puff-right"></view></view>
+      <view class="cartoon-cloud cloud-two"><view class="cloud-puff cloud-puff-left"></view><view class="cloud-puff cloud-puff-right"></view></view>
+      <text class="scene-star star-one">★</text><text class="scene-star star-two">✦</text><text class="scene-star star-three">★</text><text class="scene-star star-four">✦</text>
+      <view class="scene-hill hill-left"></view><view class="scene-hill hill-right"></view>
+    </block>
+    <view wx:elif="{{ageTheme === 'primary_warm'}}" class="primary-explorer">
+      <view class="explorer-planet"><view class="planet-ring"></view></view>
+      <text class="explorer-plane">➤</text>
+      <text class="scene-star explorer-star-one">✦</text><text class="scene-star explorer-star-two">★</text><text class="scene-star explorer-star-three">·</text>
+    </view>
+    <view wx:else class="middle-constellation">
+      <view class="constellation-line line-one"></view><view class="constellation-line line-two"></view><view class="constellation-line line-three"></view>
+      <text class="constellation-dot dot-one">•</text><text class="constellation-dot dot-two">•</text><text class="constellation-dot dot-three">•</text><text class="constellation-dot dot-four">•</text>
+      <view class="calm-hill calm-hill-one"></view><view class="calm-hill calm-hill-two"></view>
+    </view>
+  </view>
+  <view wx:if="{{ageTheme === 'junior_playful'}}" class="chat-mascot" aria-hidden="true"><text class="mascot-star">★</text><text class="mascot-face">◕‿◕</text></view>
+  <view class="chat-header">
+    <view>
+      <text class="chat-name">小星</text>
+      <text class="chat-greeting">{{nickname ? nickname + '，' : ''}}今天想聊点什么？</text>
+    </view>
+    <view class="header-actions"><text class="new-chat-entry" bindtap="startNewConversation">＋ 新对话</text><text class="help-entry" bindtap="openHelp">我需要帮助</text><text class="ai-badge">AI</text></view>
+  </view>
+
+  <scroll-view class="message-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-into-view="{{scrollTarget}}">
+    <star-loader wx:if="{{loading}}" message="正在打开聊天…" compact />
+    <view wx:elif="{{!hasMessages}}" class="empty-chat">
+      <view wx:if="{{ageTheme === 'junior_playful'}}" class="junior-friends" aria-hidden="true">
+        <view class="friend friend-rabbit"><view class="rabbit-ear ear-left"></view><view class="rabbit-ear ear-right"></view><text class="friend-face">•ᴗ•</text></view>
+        <view class="friend friend-star"><text>★</text><text class="star-smile">⌣</text></view>
+        <view class="friend friend-bear"><view class="bear-ear bear-ear-left"></view><view class="bear-ear bear-ear-right"></view><text class="friend-face">•‿•</text></view>
+      </view>
+      <view wx:elif="{{ageTheme === 'primary_warm'}}" class="primary-welcome-art" aria-hidden="true"><text class="welcome-planet">●</text><text class="welcome-orbit">◯</text><text class="welcome-plane">➤</text></view>
+      <text class="empty-title">{{ageTheme === 'junior_playful' ? '小星在这里呀' : '我在这里'}}</text>
+      <text class="empty-copy">开心的、烦心的，或者只是随便聊聊，都可以。</text>
+      <view class="quick-list">
+        <view wx:for="{{quickPrompts}}" wx:key="*this" class="quick-chip" data-prompt="{{item}}" bindtap="choosePrompt">{{item}}</view>
+      </view>
+    </view>
+    <view wx:else class="message-list">
+      <view wx:for="{{messages}}" wx:key="_id" id="message-{{item._id}}" class="message-row {{item.role}}">
+        <view class="bubble {{item.role}}-bubble">
+          <text user-select>{{item.content}}</text>
+          <text wx:if="{{item.role === 'assistant'}}" class="message-ai-mark">AI</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{sending}}" id="typing-indicator" class="message-row assistant thinking-row">
+      <view class="thinking-avatar" aria-hidden="true"><text>•ᴗ•</text><text class="thinking-star">★</text></view>
+      <view class="bubble assistant-bubble typing">
+        <text class="thinking-copy">小星正在想</text>
+        <view class="thinking-dots" aria-hidden="true"><view></view><view></view><view></view></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{errorMessage}}" class="error-bar">{{errorMessage}}</view>
+  <view class="composer-safe-area">
+    <chat-composer id="chatComposer" value="{{draft}}" disabled="{{sending}}" bindchange="onComposerChange" bindsend="onSend" />
+  </view>
+</view>

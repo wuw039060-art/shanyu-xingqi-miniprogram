@@ -1,0 +1,19 @@
+.needs-page { padding-top: 30rpx; }
+.page-header { padding: 10rpx 8rpx 28rpx; }
+.page-kicker { display: block; margin-bottom: 12rpx; color: #c47d5d; font-size: 22rpx; letter-spacing: 5rpx; }
+.page-title { display: block; font-size: 38rpx; font-weight: 650; line-height: 1.4; }
+.page-copy { display: block; margin-top: 14rpx; color: #81796c; font-size: 23rpx; line-height: 1.65; }
+.kind-switch { display: flex; padding: 7rpx; background: #ece7de; border-radius: 20rpx; }
+.kind-item { flex: 1; padding: 18rpx 8rpx; color: #81796c; font-size: 24rpx; text-align: center; }
+.kind-item.active { color: #355f4c; background: #fffdf8; border-radius: 15rpx; font-weight: 600; }
+.form-card { margin-top: 22rpx; padding: 30rpx; }
+.field-label { display: block; margin: 22rpx 0 12rpx; font-size: 25rpx; font-weight: 600; }
+.field-label:first-child { margin-top: 0; }
+.picker-field { display: flex; justify-content: space-between; padding: 22rpx; background: #f7f3ec; border-radius: 16rpx; color: #4f4b43; }
+.detail-input { box-sizing: border-box; width: 100%; min-height: 190rpx; padding: 22rpx; background: #f7f3ec; border-radius: 16rpx; font-size: 26rpx; line-height: 1.6; }
+.priority-row { display: flex; gap: 12rpx; }
+.priority { flex: 1; padding: 16rpx 6rpx; background: #f1ede6; border-radius: 14rpx; color: #81796c; font-size: 22rpx; text-align: center; }
+.priority.active { color: #456b57; background: #dbe8df; font-weight: 600; }
+.error-message { display: block; margin-top: 18rpx; color: #b64b4b; font-size: 24rpx; }
+.submit-button { margin-top: 28rpx; color: #fff; background: #4f7662; font-size: 27rpx; line-height: 84rpx; }
+.history-note { margin: 24rpx 14rpx; color: #91897e; font-size: 22rpx; line-height: 1.65; text-align: center; }
