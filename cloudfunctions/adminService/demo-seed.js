@@ -1,20 +1,23 @@
 const crypto = require('node:crypto')
 
-const DEMO_PASSWORD = 'GKSdemo2026!'
-function demoPassword(username) {
+function generateDemoPassword() {
+  return `GKS-${crypto.randomBytes(12).toString('base64url')}`
+}
+
+function hashDemoPassword(username, password) {
   const passwordSalt = crypto.createHash('sha256').update(`shanyu-demo:${username}`).digest('hex').slice(0, 32)
-  const passwordHash = crypto.scryptSync(DEMO_PASSWORD, passwordSalt, 64).toString('hex')
+  const passwordHash = crypto.scryptSync(password, passwordSalt, 64).toString('hex')
   return { passwordSalt, passwordHash, passwordAlgorithm: 'scrypt-v1' }
 }
 
-function createDemoDataset(now = new Date().toISOString()) {
+function createDemoDataset(now = new Date().toISOString(), password = generateDemoPassword()) {
   const accounts = [
     ['demo-student-yuxi', 'demo_yuxi', '小雨', 'student'],
     ['demo-student-xiaoman', 'demo_xiaoman', '小满', 'student'],
     ['demo-student-xiaochuan', 'demo_xiaochuan', '小川', 'student'],
     ['demo-teacher', 'demo_teacher', '李老师（演示）', 'teacher'],
     ['demo-admin', 'demo_admin', '项目管理员（演示）', 'project_admin'],
-  ].map(([id, username, displayName, role]) => ({ id, data: { username, usernameNormalized: username, displayName, role, status: 'active', isDemo: true, ...demoPassword(username), createdAt: now, updatedAt: now } }))
+  ].map(([id, username, displayName, role]) => ({ id, data: { username, usernameNormalized: username, displayName, role, status: 'active', isDemo: true, ...hashDemoPassword(username, password), createdAt: now, updatedAt: now } }))
   const profiles = [
     ['demo-profile-yuxi', 'demo-student-yuxi', '小雨', '六年级'],
     ['demo-profile-xiaoman', 'demo-student-xiaoman', '小满', '四年级'],
@@ -45,7 +48,8 @@ function createDemoDataset(now = new Date().toISOString()) {
 }
 
 async function seedDemoData(db, now = new Date().toISOString()) {
-  const data = createDemoDataset(now)
+  const demoPassword = generateDemoPassword()
+  const data = createDemoDataset(now, demoPassword)
   const put = (collection, item) => db.collection(collection).doc(item.id).set({ data: item.data })
   const assignments = ['yuxi', 'xiaoman', 'xiaochuan'].map((name) => ({ id: `demo-assignment-${name}`, data: { teacherId: 'demo-teacher', studentId: `demo-student-${name}`, active: true, isDemo: true, createdAt: now, updatedAt: now } }))
   const conversation = { id: 'demo-conversation-yuxi', data: { userId: 'demo-student-yuxi', title: '篮球和今天的小进步', status: 'active', messageCount: 4, isDemo: true, createdAt: now, updatedAt: now, lastMessageAt: now, lastMessagePreview: '我记住这颗小小的成长星了。' } }
@@ -66,7 +70,7 @@ async function seedDemoData(db, now = new Date().toISOString()) {
     ...data.needs.map((item) => put('studentNeeds', item)), ...data.alerts.map((item) => put('alerts', item)), ...actions.map((item) => put('careActions', item)), put('familyLetters', letter),
   ]
   await Promise.all(writes)
-  return { seeded: true, accountCount: data.accounts.length, recordCount: writes.length, usernames: data.accounts.map((item) => item.data.username) }
+  return { seeded: true, accountCount: data.accounts.length, recordCount: writes.length, usernames: data.accounts.map((item) => item.data.username), demoPassword }
 }
 
 async function clearDemoData(db) {
@@ -75,4 +79,4 @@ async function clearDemoData(db) {
   return { cleared: true, removed: results.reduce((sum, result) => sum + (result.stats?.removed || 0), 0) }
 }
 
-module.exports = { DEMO_PASSWORD, clearDemoData, createDemoDataset, demoPassword, seedDemoData }
+module.exports = { clearDemoData, createDemoDataset, generateDemoPassword, hashDemoPassword, seedDemoData }

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const test = require('node:test')
 
 const { createAdminService } = require('../../cloudfunctions/adminService/service')
-const { createDemoDataset, DEMO_PASSWORD } = require('../../cloudfunctions/adminService/demo-seed')
+const { createDemoDataset, generateDemoPassword } = require('../../cloudfunctions/adminService/demo-seed')
 const { createPasswordHasher } = require('../../cloudfunctions/authService/password')
 
 test('project administrator sees anonymous material and teaching aggregates', async () => {
@@ -65,10 +65,13 @@ test('project administrator creates a single-use teacher invite', async () => {
   assert.equal(stored.status, 'active')
 })
 
-test('demo seed uses fixed fictional accounts with the existing scrypt password scheme', () => {
-  const dataset = createDemoDataset('2026-08-29T00:00:00.000Z')
+test('demo seed uses fictional accounts with a generated scrypt password', () => {
+  const demoPassword = generateDemoPassword()
+  const dataset = createDemoDataset('2026-08-29T00:00:00.000Z', demoPassword)
   assert.deepEqual(dataset.accounts.map((item) => item.data.username), ['demo_yuxi', 'demo_xiaoman', 'demo_xiaochuan', 'demo_teacher', 'demo_admin'])
   assert.equal(dataset.accounts.every((item) => item.data.isDemo), true)
-  assert.equal(createPasswordHasher().verify(DEMO_PASSWORD, dataset.accounts[0].data), true)
-  assert.equal(JSON.stringify(dataset).includes(DEMO_PASSWORD), false)
+  assert.match(demoPassword, /^GKS-[A-Za-z0-9_-]{16}$/)
+  assert.notEqual(demoPassword, generateDemoPassword())
+  assert.equal(createPasswordHasher().verify(demoPassword, dataset.accounts[0].data), true)
+  assert.equal(JSON.stringify(dataset).includes(demoPassword), false)
 })

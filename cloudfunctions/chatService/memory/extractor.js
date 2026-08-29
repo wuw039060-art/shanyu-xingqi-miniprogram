@@ -1,7 +1,7 @@
 const MEMORY_TRIGGER_MESSAGE_COUNT = 8
 const ALLOWED_TYPES = new Set(['interest', 'preference', 'person', 'family', 'event', 'goal', 'concern', 'explicit'])
 
-const MEMORY_EXTRACTION_PROMPT = `你是“山隅星途”的长期记忆提取器，服务对象是小学高年级和初中学生。你的任务是从已提供的最近对话中，提取未来对话中真正有持续价值的用户信息。
+const MEMORY_EXTRACTION_PROMPT = `你是“山隅星栖”的长期记忆提取器，服务对象是小学高年级和初中学生。你的任务是从已提供的最近对话中，提取未来对话中真正有持续价值的用户信息。
 
 一、只允许提取以下类型
 interest：持续性兴趣或爱好。

@@ -3,7 +3,7 @@ const { classifyImmediateRisk } = require('./policy')
 const ALLOWED_LEVELS = new Set(['normal', 'attention', 'high', 'immediate'])
 const ALLOWED_TYPES = new Set(['self_harm', 'violence', 'abuse', 'bullying', 'missing', 'medical', 'other'])
 
-const RISK_CLASSIFICATION_PROMPT = `你是“山隅星途”未成年人对话安全分类器。你只负责风险识别，不负责陪聊，不向用户回复。需要结合最近对话理解指代和时间，但不得臆测。
+const RISK_CLASSIFICATION_PROMPT = `你是“山隅星栖”未成年人对话安全分类器。你只负责风险识别，不负责陪聊，不向用户回复。需要结合最近对话理解指代和时间，但不得臆测。
 
 分级定义：
 normal：普通烦恼、同学争吵、考试压力、短暂低落、玩笑、文学讨论，没有人身安全风险证据。这些不得误报。

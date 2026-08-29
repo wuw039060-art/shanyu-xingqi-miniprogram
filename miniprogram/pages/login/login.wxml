@@ -1,6 +1,6 @@
 <view class="login-page">
   <view class="brand-block">
-    <text class="brand-kicker">山隅星途</text>
+    <text class="brand-kicker">山隅星栖</text>
     <text class="brand-title">欢迎回来</text>
     <text class="brand-copy">学生和教师使用同一个入口，登录后会自动进入对应页面。</text>
   </view>

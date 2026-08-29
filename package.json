@@ -1,8 +1,8 @@
 {
-  "name": "shanyu-xingtu-miniprogram",
+  "name": "shanyu-xingqi-miniprogram",
   "version": "0.1.0",
   "private": true,
-  "description": "山隅星途——面向小学高年级和初中生的 AI 成长陪伴微信小程序体验版",
+  "description": "山隅星栖——面向贵州县域乡村 6–16 岁留守儿童的 AI 成长陪伴微信小程序体验版",
   "scripts": {
     "test": "node scripts/run-tests.js",
     "validate": "node scripts/validate-project.js",

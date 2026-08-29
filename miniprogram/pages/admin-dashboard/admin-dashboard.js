@@ -85,7 +85,16 @@ Page({
   async seedDemoData() {
     if (this.data.seedingDemo) return
     this.setData({ seedingDemo: true, errorMessage: '' })
-    try { const result = await callCloud('adminService', { action: 'seedDemoData' }); wx.showToast({ title: `已准备 ${result.accountCount} 个演示账号`, icon: 'none', duration: 2500 }); await this.prepare() }
+    try {
+      const result = await callCloud('adminService', { action: 'seedDemoData' })
+      await this.prepare()
+      wx.showModal({
+        title: `已准备 ${result.accountCount} 个演示账号`,
+        content: `账号：demo_yuxi、demo_teacher、demo_admin 等\n本次随机密码：${result.demoPassword}\n密码不会写入代码，请现在保存。`,
+        showCancel: false,
+        confirmText: '我已保存',
+      })
+    }
     catch (error) { this.setData({ errorMessage: error.message }) }
     finally { this.setData({ seedingDemo: false }) }
   },

@@ -8,7 +8,7 @@
   <star-loader wx:if="{{loading}}" message="正在准备你的专属空间…" />
   <view wx:else>
     <view class="intro">
-      <text class="intro-kicker">山隅星途</text>
+      <text class="intro-kicker">山隅星栖</text>
       <text class="intro-title">你好，我是小星 <text wx:if="{{ageTheme === 'junior_playful'}}" class="title-face">◕‿◕</text></text>
       <text class="intro-copy">先简单认识一下你。小星是 AI 成长陪伴伙伴，不是真人或心理咨询师。</text>
     </view>

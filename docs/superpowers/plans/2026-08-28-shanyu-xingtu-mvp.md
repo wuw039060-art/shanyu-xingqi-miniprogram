@@ -1,10 +1,10 @@
-# 「山隅星途」MVP Implementation Plan
+# 「山隅星栖」MVP Implementation Plan
 
 > **实施状态说明：** 后续需求增加了统一账号密码登录、教师/学生分流、教师学生监控看板和面向负责教师的红色预警订阅通知。当前代码已按新流程实现，下方早期任务中的“仅 OpenID”描述不再代表最终数据模型。实际部署以 `README.md` 和 `docs/database-schema.md` 为准。
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 构建可直接导入微信开发者工具、使用 CloudBase、支持文字和按住说话输入、保存历史与长期记忆的「山隅星途」体验版。
+**Goal:** 构建可直接导入微信开发者工具、使用 CloudBase、支持文字和按住说话输入、保存历史与长期记忆的「山隅星栖」体验版。
 
 **Architecture:** 原生微信小程序只负责页面与录音交互，所有身份判断、数据库访问、安全判断和模型调用均在 CloudBase 云函数完成。文本与 ASR 使用 Provider 接口隔离供应商，核心规则拆成不依赖微信 SDK 的纯 JavaScript 模块，以 Node.js 内置测试运行器执行 TDD。
 
